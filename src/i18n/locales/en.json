@@ -59,6 +59,10 @@
     "done": "🎉 campaign completed",
     "replay": "Dialogue",
     "replayTitle": "Replay Village Elder RPG Dialogue",
+    "locked": {
+      "title": "Locked for now",
+      "hint": "This module unlocks later in your campaign. For now, register villagers and appoint your committee."
+    },
     "script": [
       "Village Elder: Welcome, Board Member. This cooperative was just founded.",
       "Your quest is simple - elevate this cooperative two tiers higher.",

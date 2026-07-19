@@ -59,6 +59,10 @@
     "done": "🎉 kampanye selesai",
     "replay": "Dialog",
     "replayTitle": "Buka kembali dialog RPG Penatua Desa",
+    "locked": {
+      "title": "Terkunci untuk saat ini",
+      "hint": "Modul ini akan terbuka nanti dalam kampanye Anda. Untuk saat ini, daftarkan warga dan tetapkan pengurus."
+    },
     "script": [
       "Penatua Desa: Selamat datang, Pengurus. Koperasi ini baru saja berdiri.",
       "Tugasmu sederhana - bawa koperasi ini naik dua tingkat dari sekarang.",

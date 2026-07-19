@@ -12,7 +12,8 @@ import {
   type TopBarStats,
 } from "@/features/System/ProfileSelect/cooperativeDb";
 import { getUsersByCooperativeId } from "@/features/System/ProfileSelect/userDb";
-import { isTabUnlocked, type TabId } from "@/features/System/moduleUnlock";
+import { type TabId } from "@/features/System/moduleUnlock";
+import { isTabAllowed } from "@/features/System/campaignGate";
 import { ToastProvider } from "@/hooks/useToast";
 import { useDisableDebugMenu } from "@/hooks/useDisableDebugMenu";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -426,13 +427,13 @@ function AppContent() {
   const guardedSetActiveTab = useCallback(
     (tab: typeof activeTab) => {
       const score = coopProfile?.xp ?? 0;
-      if (!isTabUnlocked(tab, score)) {
+      if (!isTabAllowed(tab, coopProfile, score)) {
         setActiveTab("home");
       } else {
         setActiveTab(tab);
       }
     },
-    [coopProfile?.xp],
+    [coopProfile],
   );
 
   // Command Palette action registry. Rebuilt when language/theme change so the
@@ -739,7 +740,7 @@ function AppContent() {
           netWorth={netWorth}
           rankingStatus={ranking.status}
           rankingRank={ranking.ourRanks.kabupaten}
-          rankingUnlocked={isTabUnlocked("ranking", coopProfile?.xp ?? 0)}
+          rankingUnlocked={isTabAllowed("ranking", coopProfile, coopProfile?.xp ?? 0)}
           onOpenProfile={() => setShowProfileModal(true)}
           isCollapsed={sidebarCollapsed}
           onToggleCollapse={toggleSidebarCollapse}

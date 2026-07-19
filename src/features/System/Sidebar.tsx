@@ -24,12 +24,8 @@ import {
 } from "@phosphor-icons/react";
 import { CoopEmblem } from "./CoopEmblem";
 import { getCurrentLevel, getLevelProgress } from "@/data/leveling";
-import {
-  isTabUnlocked,
-  getUnlockRequirementLabel,
-  TABS_LEVEL_REQUIREMENTS,
-  type TabId,
-} from "@/features/System/moduleUnlock";
+import { getUnlockRequirementLabel, TABS_LEVEL_REQUIREMENTS, type TabId } from "@/features/System/moduleUnlock";
+import { isTabAllowed, isEasyCampaign } from "@/features/System/campaignGate";
 import { UNIT_ICONS, UNIT_CONFIG } from "@/features/System/ProfileSelect/unitIcons";
 import { QuickStat } from "./QuickStat";
 import type { RankingStatus } from "@/features/Finance/Ranking/useRanking";
@@ -111,8 +107,10 @@ export default function Sidebar({
     }
   }, [coopProfile]);
 
-  // Tabs the quick-stat tiles can navigate to (gated by progression xp).
-  const acctUnlocked = isTabUnlocked("accounting", xp);
+  // Tabs the quick-stat tiles can navigate to (gated by progression xp and,
+  // for the easy campaign, by the campaign lockdown).
+  const acctUnlocked = isTabAllowed("accounting", coopProfile, xp);
+  const easyCampaign = isEasyCampaign(coopProfile);
 
   // Business-unit icons (falls back to Buildings for custom units).
   const unitValue = (() => {
@@ -257,9 +255,15 @@ export default function Sidebar({
   function renderNavItem(item: NavItemDef, accent: Accent) {
     const Icon = item.icon;
     const isActive = activeTab === item.id;
-    const unlocked = isTabUnlocked(item.id, xp);
+    const unlocked = isTabAllowed(item.id, coopProfile, xp);
     const a = ACCENT_CLASSES[accent];
-    const reqLabel = !unlocked ? (getUnlockRequirementLabel(item.id) ?? undefined) : undefined;
+    // During the easy campaign a locked tab is gated by the story, not by an XP
+    // threshold — show the campaign hint instead of the XP requirement.
+    const reqLabel = !unlocked
+      ? easyCampaign
+        ? t("campaign.locked.hint")
+        : (getUnlockRequirementLabel(item.id) ?? undefined)
+      : undefined;
 
     if (isCollapsed) {
       return (
