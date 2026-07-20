@@ -318,9 +318,7 @@ export default function MemberFormDialog({ m }: { m: MembersHook }) {
               </Select>
             </div>
             <div className="space-y-1">
-              <label className="text-muted-foreground font-mono text-xxxs uppercase">
-                {t("pengurus.form.jabatan")}
-              </label>
+              <label className="text-muted-foreground font-mono text-xxxs uppercase">{t("board.form.position")}</label>
               <Select
                 value={m.memberFormJabatan || "none"}
                 onValueChange={(val) => m.setMemberFormJabatan(val === "none" ? "" : (val as Jabatan))}
@@ -329,11 +327,11 @@ export default function MemberFormDialog({ m }: { m: MembersHook }) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-card border-border text-foreground text-xs">
-                  <SelectItem value="none">{t("pengurus.jabatan.none")}</SelectItem>
-                  <SelectItem value="ketua">{t("pengurus.jabatan.ketua")}</SelectItem>
-                  <SelectItem value="sekretaris">{t("pengurus.jabatan.sekretaris")}</SelectItem>
-                  <SelectItem value="bendahara">{t("pengurus.jabatan.bendahara")}</SelectItem>
-                  <SelectItem value="pengawas">{t("pengurus.jabatan.pengawas")}</SelectItem>
+                  <SelectItem value="none">{t("board.position.none")}</SelectItem>
+                  <SelectItem value="ketua">{t("board.position.chair")}</SelectItem>
+                  <SelectItem value="sekretaris">{t("board.position.secretary")}</SelectItem>
+                  <SelectItem value="bendahara">{t("board.position.treasurer")}</SelectItem>
+                  <SelectItem value="pengawas">{t("board.position.supervisor")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

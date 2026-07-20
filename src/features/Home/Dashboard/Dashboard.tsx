@@ -19,7 +19,12 @@ interface Todo {
   done: boolean;
 }
 
-const CAMPAIGN_CARDS = ["mainquest", "tugas", "calendar"] as const;
+// In the easy campaign's initial state the "Tugas Utama" (main quest) card
+// stays visible but renders an empty state — its level-derived subgoals
+// reference modules that are locked down by the campaign gate, and the guided
+// step engine (campaign plan) fills this role later. Real coops and the
+// menengah/lanjutan sandboxes keep the full quest list.
+const CAMPAIGN_CARDS = ["mainQuest", "tasks", "calendar"] as const;
 
 // ── Helpers ───────────────────────────────────────────────────────
 
@@ -99,7 +104,15 @@ function useMainQuests(level: LevelDef, autoDone: Set<string>) {
 
 // ── Main ──────────────────────────────────────────────────────────
 
-export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: string }) {
+export default function Dashboard({
+  xp = 0,
+  coopId,
+  easyCampaign = false,
+}: {
+  xp?: number;
+  coopId: string;
+  easyCampaign?: boolean;
+}) {
   const { t } = useTranslation();
 
   const currentLevel = getCurrentLevel(xp);
@@ -146,8 +159,14 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
     setNewTask("");
   };
 
+  // In the easy campaign the "Tugas Utama" card stays visible but starts empty —
+  // its level-derived subgoals point at locked modules, so we surface an empty
+  // state rather than a misleading quest list.
+  const mainItems = easyCampaign ? [] : main.items;
+  const mainDoneCount = easyCampaign ? 0 : main.doneCount;
+
   const cardContents: Record<string, React.ReactNode> = {
-    mainquest: (
+    mainQuest: (
       <Card className="bg-card border-border text-foreground hover-glow-card">
         <CardHeader className="p-0 space-y-0 relative border-b border-border/40">
           <div className="relative overflow-hidden rounded-t-xl px-3 h-11 flex items-center justify-between shrink-0">
@@ -159,19 +178,19 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
             <div className="relative z-10 flex items-center justify-between w-full">
               <CardTitle className="text-xs tracking-widest text-muted-foreground uppercase flex items-center gap-2">
                 <CheckCircleIcon className="h-3 w-3 text-success" />
-                {t("beranda.todoMain")}
+                {t("home.todoMain")}
                 <span
                   className={`ml-1 px-1.5 py-0.5 rounded text-xxxs ${currentLevel.bgClass} ${currentLevel.textClass}`}
                 >
                   {currentLevel.labelId}
                 </span>
               </CardTitle>
-              {main.doneCount > 0 && (
+              {mainDoneCount > 0 && (
                 <button
                   onClick={main.removeDone}
                   className="text-xxxs text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {t("beranda.clearDone", { n: main.doneCount })}
+                  {t("home.clearDone", { n: mainDoneCount })}
                 </button>
               )}
             </div>
@@ -180,16 +199,16 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
         <CardContent className="pt-3 space-y-2">
           {/* Progress summary pill */}
           <div className="flex items-center justify-between bg-secondary/50 px-2 py-1 rounded text-xxxs">
-            <span className="text-muted-foreground font-medium">{t("beranda.questProgress")}</span>
+            <span className="text-muted-foreground font-medium">{t("home.questProgress")}</span>
             <span className="font-semibold text-foreground">
-              {main.doneCount}/{main.items.length} {t("beranda.completed")}
+              {mainDoneCount}/{mainItems.length} {t("home.completed")}
             </span>
           </div>
           <div className="space-y-1 max-h-64 overflow-y-auto">
-            {main.items.length === 0 && (
-              <p className="text-xxs text-muted-foreground text-center py-4">{t("beranda.noTasks")}</p>
+            {mainItems.length === 0 && (
+              <p className="text-xxs text-muted-foreground text-center py-4">{t("home.noTasks")}</p>
             )}
-            {main.items.map((todo) => (
+            {mainItems.map((todo) => (
               <div
                 key={todo.id}
                 className="flex items-center gap-2 py-1.5 px-2 rounded hover:bg-secondary cursor-pointer group"
@@ -209,7 +228,7 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
         </CardContent>
       </Card>
     ),
-    tugas: (
+    tasks: (
       <Card className="bg-card border-border text-foreground hover-glow-card">
         <CardHeader className="p-0 space-y-0 relative border-b border-border/40">
           <div className="relative overflow-hidden rounded-t-xl px-3 h-11 flex items-center justify-between shrink-0">
@@ -221,14 +240,14 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
             <div className="relative z-10 flex items-center justify-between w-full">
               <CardTitle className="text-xs tracking-widest text-muted-foreground uppercase flex items-center gap-2">
                 <CheckCircleIcon className="h-3 w-3 text-success" />
-                {tab === "daily" ? t("beranda.todo") : t("beranda.todoWeekly")}
+                {tab === "daily" ? t("home.todo") : t("home.todoWeekly")}
               </CardTitle>
               {activeList.doneCount > 0 && (
                 <button
                   onClick={activeList.removeDone}
                   className="text-xxxs text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {t("beranda.clearDone", { n: activeList.doneCount })}
+                  {t("home.clearDone", { n: activeList.doneCount })}
                 </button>
               )}
             </div>
@@ -244,7 +263,7 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <span>{t("beranda.harian")}</span>
+                <span>{t("home.daily")}</span>
               </button>
               <button
                 onClick={() => setTab("weekly")}
@@ -254,7 +273,7 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <span>{t("beranda.mingguan")}</span>
+                <span>{t("home.weekly")}</span>
               </button>
             </div>
           </div>
@@ -271,7 +290,7 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
               <Input
                 value={newTask}
                 onChange={(e) => setNewTask(e.target.value)}
-                placeholder={t("beranda.addTodo")}
+                placeholder={t("home.addTodo")}
                 className="flex-1 bg-input border-border text-xs h-8 text-foreground placeholder:text-muted-foreground"
               />
               <Button type="submit" size="icon" className="h-8 w-8 bg-brand hover:bg-brand text-brand-foreground">
@@ -281,7 +300,7 @@ export default function Dashboard({ xp = 0, coopId }: { xp?: number; coopId: str
           )}
           <div className="space-y-1 max-h-64 overflow-y-auto">
             {activeList.items.length === 0 && (
-              <p className="text-xxs text-muted-foreground text-center py-4">{t("beranda.noTasks")}</p>
+              <p className="text-xxs text-muted-foreground text-center py-4">{t("home.noTasks")}</p>
             )}
             {activeList.sortedItems.map((todo) => (
               <div

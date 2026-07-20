@@ -103,10 +103,10 @@ export default function MemberDetailDialog({ m, member, onClose, onRequestDelete
                 <Row label={t("members.form.labels.memberStatus")}>
                   {member.status === "aktif" ? t("members.filterActive") : t("members.filterInactive")}
                 </Row>
-                <Row label={t("pengurus.form.jabatan")}>
+                <Row label={t("board.form.position")}>
                   {member.id && m.jabatanMap[member.id]
                     ? t(`pengurus.jabatan.${m.jabatanMap[member.id]}`)
-                    : t("pengurus.jabatan.none")}
+                    : t("board.position.none")}
                 </Row>
               </Section>
 

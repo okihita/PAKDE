@@ -106,7 +106,7 @@
       "storeLayout": "Buildings & Layout",
       "development": "Potential",
       "learn": "Learn & Quiz",
-      "pengurus": "Board"
+      "board": "Board"
     },
     "healthScore": "HEALTH SCORE",
     "rag": "RAG",
@@ -213,7 +213,7 @@
     "actionKurang": "Immediately cut expenses, collect overdue receivables, and hold a board meeting.",
     "memberTrendUp": "+{{n}} this year"
   },
-  "beranda": {
+  "home": {
     "welcome": "Welcome",
     "greeting": "Good {{time}}, {{name}}",
     "timeMorning": "morning",
@@ -222,8 +222,6 @@
     "todo": "Daily Quests",
     "todoWeekly": "Weekly Quests",
     "todoMain": "Main Quests",
-    "harian": "Daily",
-    "mingguan": "Weekly",
     "addTodo": "Add a task...",
     "noTasks": "No tasks yet. Add something to do today!",
     "reminders": "Reminders",
@@ -264,7 +262,9 @@
       "prevItem": "Previous",
       "nextItem": "Next",
       "itemOf": "{{current}} of {{total}}"
-    }
+    },
+    "daily": "Daily",
+    "weekly": "Weekly"
   },
   "members": {
     "title": "Member Database",
@@ -364,7 +364,7 @@
         "title": "Savings History",
         "add": "Add Deposit",
         "jenis": "Type",
-        "periode": "Period",
+        "term": "Period",
         "jumlah": "Amount (Rp)",
         "status": "Status",
         "remove": "Remove",
@@ -1530,7 +1530,7 @@
   "hibah": {
     "placeholder": "Phase 1 placeholder."
   },
-  "pengurus": {
+  "board": {
     "title": "Board of Management",
     "subtitle": "Pengurus & pengawas are drawn from your members.",
     "add": "Add Position",
@@ -1538,17 +1538,17 @@
     "readinessHint": "Fill ketua, sekretaris, and bendahara (min. 3 people).",
     "readinessDone": "Board structure complete",
     "emptySlot": "Not yet assigned",
-    "jabatan": {
-      "ketua": "Chairperson",
-      "sekretaris": "Secretary",
-      "bendahara": "Treasurer",
-      "pengawas": "Supervisor",
+    "position": {
+      "chair": "Chairperson",
+      "secretary": "Secretary",
+      "treasurer": "Treasurer",
+      "supervisor": "Supervisor",
       "none": "—"
     },
-    "periode": "Term",
+    "term": "Term",
     "status": {
-      "aktif": "Active",
-      "nonaktif": "Inactive"
+      "active": "Active",
+      "inactive": "Inactive"
     },
     "edit": "Edit",
     "remove": "Remove",
@@ -1560,8 +1560,8 @@
     "form": {
       "titleAdd": "Add Board Position",
       "titleEdit": "Edit Board Position",
-      "jabatan": "Position",
-      "periode": "Term (e.g. 2024-2027)",
+      "position": "Position",
+      "term": "Term (e.g. 2024-2027)",
       "status": "Status",
       "selectMemberPlaceholder": "Select a member…",
       "saveAdd": "Add",

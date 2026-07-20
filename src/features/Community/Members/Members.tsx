@@ -248,7 +248,7 @@ export default function Members({ onMembersChanged, xp = 0 }: { onMembersChanged
       <aside className="lg:w-80 shrink-0 lg:sticky lg:top-6 space-y-3">
         {/* ── Pengurus roster ── */}
         <div className="rounded-xl bg-card border border-border p-3 space-y-2">
-          <p className="text-xxs font-bold uppercase tracking-wider text-muted-foreground">{t("pengurus.title")}</p>
+          <p className="text-xxs font-bold uppercase tracking-wider text-muted-foreground">{t("board.title")}</p>
           <div className="space-y-1">
             {(["ketua", "sekretaris", "bendahara", "pengawas"] as const).map((j) => (
               <div key={j} className="flex items-center justify-between text-xxs">
@@ -258,7 +258,7 @@ export default function Members({ onMembersChanged, xp = 0 }: { onMembersChanged
                     pengurusRoster[j] ? "text-foreground font-medium truncate ml-1" : "text-muted-foreground/50 italic"
                   }
                 >
-                  {pengurusRoster[j]?.name ?? t("pengurus.emptySlot")}
+                  {pengurusRoster[j]?.name ?? t("board.emptySlot")}
                 </span>
               </div>
             ))}
@@ -301,10 +301,10 @@ export default function Members({ onMembersChanged, xp = 0 }: { onMembersChanged
                     ? "bg-success/10 border-success/30 text-success"
                     : "bg-warning/10 border-warning/30 text-warning"
                 }`}
-                title={t("pengurus.readinessHint")}
+                title={t("board.readinessHint")}
               >
                 {readinessMet ? <CheckCircleIcon className="h-3.5 w-3.5" /> : <WarningIcon className="h-3.5 w-3.5" />}
-                <span>{t("pengurus.readiness", { n: activeBoard })}</span>
+                <span>{t("board.readiness", { n: activeBoard })}</span>
               </div>
               <Button
                 onClick={m.openAddMemberModal}

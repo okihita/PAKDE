@@ -106,7 +106,7 @@
       "storeLayout": "Gedung & Tata Letak",
       "development": "Potensi",
       "learn": "Belajar & Kuis",
-      "pengurus": "Pengurus"
+      "board": "Pengurus"
     },
     "healthScore": "HEALTH SCORE",
     "rag": "RAG",
@@ -213,7 +213,7 @@
     "actionKurang": "Segera lakukan efisiensi beban, tagih piutang tertunggak, dan adakan rapat pengurus.",
     "memberTrendUp": "+{{n}} tahun ini"
   },
-  "beranda": {
+  "home": {
     "welcome": "Selamat Datang",
     "greeting": "Selamat {{time}}, {{name}}",
     "timeMorning": "pagi",
@@ -222,8 +222,6 @@
     "todo": "Tugas Harian",
     "todoWeekly": "Tugas Mingguan",
     "todoMain": "Tugas Utama",
-    "harian": "Harian",
-    "mingguan": "Mingguan",
     "addTodo": "Tambah tugas...",
     "noTasks": "Belum ada tugas. Tambahkan sesuatu untuk hari ini!",
     "reminders": "Pengingat",
@@ -264,7 +262,9 @@
       "prevItem": "Sebelumnya",
       "nextItem": "Berikutnya",
       "itemOf": "{{current}} dari {{total}}"
-    }
+    },
+    "daily": "Harian",
+    "weekly": "Mingguan"
   },
   "members": {
     "title": "Database Anggota",
@@ -364,7 +364,7 @@
         "title": "Riwayat Simpanan",
         "add": "Tambah Setoran",
         "jenis": "Jenis",
-        "periode": "Periode",
+        "term": "Periode",
         "jumlah": "Jumlah (Rp)",
         "status": "Status",
         "remove": "Hapus",
@@ -1530,7 +1530,7 @@
   "hibah": {
     "placeholder": "Phase 1 placeholder."
   },
-  "pengurus": {
+  "board": {
     "title": "Struktur Pengurus",
     "subtitle": "Pengurus & pengawas diambil dari anggota koperasi Anda.",
     "add": "Tambah Pengurus",
@@ -1538,17 +1538,17 @@
     "readinessHint": "Isi ketua, sekretaris, dan bendahara (min. 3 orang).",
     "readinessDone": "Struktur pengurus lengkap",
     "emptySlot": "Belum ditetapkan",
-    "jabatan": {
-      "ketua": "Ketua",
-      "sekretaris": "Sekretaris",
-      "bendahara": "Bendahara",
-      "pengawas": "Pengawas",
+    "position": {
+      "chair": "Ketua",
+      "secretary": "Sekretaris",
+      "treasurer": "Bendahara",
+      "supervisor": "Pengawas",
       "none": "—"
     },
-    "periode": "Periode",
+    "term": "Periode",
     "status": {
-      "aktif": "Aktif",
-      "nonaktif": "Nonaktif"
+      "active": "Aktif",
+      "inactive": "Nonaktif"
     },
     "edit": "Edit",
     "remove": "Hapus",
@@ -1560,8 +1560,8 @@
     "form": {
       "titleAdd": "Tambah Jabatan",
       "titleEdit": "Edit Jabatan",
-      "jabatan": "Jabatan",
-      "periode": "Periode (mis. 2024-2027)",
+      "position": "Jabatan",
+      "term": "Periode (mis. 2024-2027)",
       "status": "Status",
       "selectMemberPlaceholder": "Pilih anggota…",
       "saveAdd": "Tambah",

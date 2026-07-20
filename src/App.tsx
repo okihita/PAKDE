@@ -13,7 +13,7 @@ import {
 } from "@/features/System/ProfileSelect/cooperativeDb";
 import { getUsersByCooperativeId } from "@/features/System/ProfileSelect/userDb";
 import { type TabId } from "@/features/System/moduleUnlock";
-import { isTabAllowed } from "@/features/System/campaignGate";
+import { isTabAllowed, isEasyCampaign } from "@/features/System/campaignGate";
 import { ToastProvider } from "@/hooks/useToast";
 import { useDisableDebugMenu } from "@/hooks/useDisableDebugMenu";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -234,13 +234,13 @@ function AppContent() {
           setAppState("profile_select");
           return;
         }
-        // 4. Main app, not on Beranda and no popup open → return to Beranda.
+        // 4. Main app, not on Home and no popup open → return to Home.
         if (appState === "main" && activeTab !== "home") {
           e.preventDefault();
           setActiveTab("home");
           return;
         }
-        // 5. Main app on Beranda → open the session dialog (avoid misclick
+        // 5. Main app on Home → open the session dialog (avoid misclick
         //    leaving the app). Title screen is handled below.
         if (appState === "main") {
           e.preventDefault();
@@ -481,7 +481,7 @@ function AppContent() {
         },
       },
       // ── Navigation ──
-      nav("home", t("sidebar.nav.home"), SquaresFour, "beranda dashboard home"),
+      nav("home", t("sidebar.nav.home"), SquaresFour, "home dashboard"),
       nav("anggota", t("sidebar.nav.anggota"), UsersIcon, "members anggota"),
       nav("kegiatan", t("sidebar.nav.kegiatan"), CalendarPlus, "event kegiatan"),
       nav("dampak", t("sidebar.nav.dampak"), HandshakeIcon, "impact dampak"),
@@ -785,7 +785,11 @@ function AppContent() {
 
           <main className="flex-1 max-h-full overscroll-contain overflow-y-auto p-6 brand-scroll">
             {activeTab === "home" && (
-              <Dashboard xp={coopProfile?.xp ?? 0} coopId={coopProfile?.id ?? getActiveCoopId()} />
+              <Dashboard
+                xp={coopProfile?.xp ?? 0}
+                coopId={coopProfile?.id ?? getActiveCoopId()}
+                easyCampaign={isEasyCampaign(coopProfile)}
+              />
             )}
             {activeTab === "statistics" && <Statistics coopProfile={coopProfile} />}
             {activeTab === "ranking" && <Ranking ranking={ranking} onGoSync={() => guardedSetActiveTab("sync")} />}

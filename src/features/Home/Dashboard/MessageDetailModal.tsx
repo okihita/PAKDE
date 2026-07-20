@@ -88,7 +88,7 @@ export default function MessageDetailModal({
                   {selectedMessage.pinned && (
                     <span className="inline-flex items-center gap-1 text-xxxs font-medium text-brand bg-brand/10 px-2 py-0.5 rounded border border-brand/20">
                       <PushPin className="h-3 w-3" weight="fill" />
-                      {t("beranda.messages.pinned")}
+                      {t("home.messages.pinned")}
                     </span>
                   )}
                   <span className="text-xxxs text-muted-foreground">
@@ -121,12 +121,12 @@ export default function MessageDetailModal({
                   {isRead ? (
                     <>
                       <Circle className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span>{t("beranda.messages.markUnread")}</span>
+                      <span>{t("home.messages.markUnread")}</span>
                     </>
                   ) : (
                     <>
                       <CheckCircle className="h-3.5 w-3.5 text-brand" />
-                      <span>{t("beranda.messages.markRead")}</span>
+                      <span>{t("home.messages.markRead")}</span>
                     </>
                   )}
                 </Button>
@@ -140,12 +140,12 @@ export default function MessageDetailModal({
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-success" />
-                      <span>{t("beranda.messages.copied")}</span>
+                      <span>{t("home.messages.copied")}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span>{t("beranda.messages.copy")}</span>
+                      <span>{t("home.messages.copy")}</span>
                     </>
                   )}
                 </Button>
@@ -154,7 +154,7 @@ export default function MessageDetailModal({
               {/* Right: Prev/Next Carousel Nav */}
               <div className="flex items-center gap-1.5">
                 <span className="text-xxxs text-muted-foreground mr-1">
-                  {t("beranda.messages.itemOf", {
+                  {t("home.messages.itemOf", {
                     current: currentIndex + 1,
                     total: totalCount,
                   })}
@@ -165,7 +165,7 @@ export default function MessageDetailModal({
                   disabled={isFirst}
                   onClick={onPrev}
                   className="h-7 w-7 border-border"
-                  title={t("beranda.messages.prevItem")}
+                  title={t("home.messages.prevItem")}
                 >
                   <CaretLeft className="h-3.5 w-3.5" />
                 </Button>
@@ -175,7 +175,7 @@ export default function MessageDetailModal({
                   disabled={isLast}
                   onClick={onNext}
                   className="h-7 w-7 border-border"
-                  title={t("beranda.messages.nextItem")}
+                  title={t("home.messages.nextItem")}
                 >
                   <CaretRight className="h-3.5 w-3.5" />
                 </Button>

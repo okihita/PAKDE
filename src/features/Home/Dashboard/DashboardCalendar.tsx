@@ -107,7 +107,7 @@ export default function CalendarWidget({ t }: { t: (key: string, options?: Recor
             <div className="relative z-10 flex items-center justify-between w-full">
               <CardTitle className="text-xs tracking-widest text-muted-foreground uppercase flex items-center gap-2">
                 <CalendarIcon className="h-3 w-3" />
-                {t("beranda.calendar")}
+                {t("home.calendar")}
               </CardTitle>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function CalendarWidget({ t }: { t: (key: string, options?: Recor
           <div className="grid grid-cols-7 gap-0">
             {DAYS_SHORT.map((d) => (
               <div key={d} className="text-center text-xxxs text-muted-foreground py-1">
-                {t(`beranda.${d}`)}
+                {t(`home.${d}`)}
               </div>
             ))}
             {cells.map((d, i) => {
@@ -165,7 +165,7 @@ export default function CalendarWidget({ t }: { t: (key: string, options?: Recor
 
           {monthEvents.length > 0 && (
             <div className="border-t border-border pt-2 space-y-1.5">
-              <p className="text-xxxs text-muted-foreground uppercase tracking-wider">{t("beranda.eventsTitle")}</p>
+              <p className="text-xxxs text-muted-foreground uppercase tracking-wider">{t("home.eventsTitle")}</p>
               <div className="space-y-0.5">
                 {monthEvents
                   .sort((a, b) => a.date - b.date)

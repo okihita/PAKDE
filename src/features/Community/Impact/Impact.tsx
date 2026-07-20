@@ -103,7 +103,7 @@ export default function Impact() {
             <UsersIcon className="h-4 w-4 text-success" />
           </CardHeader>
           <CardContent>
-            <h3 className="text-sm font-bold text-foreground">24 {t("beranda.harian").toLowerCase()}</h3>
+            <h3 className="text-sm font-bold text-foreground">24 {t("home.daily").toLowerCase()}</h3>
             <p className="text-xxxs text-muted-foreground mt-1 leading-normal">{t("impact.metrics.employmentDesc")}</p>
           </CardContent>
         </Card>

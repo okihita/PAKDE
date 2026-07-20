@@ -217,7 +217,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
           className="writing-mode-vertical text-xxxs font-bold text-muted-foreground uppercase tracking-widest py-4 flex items-center gap-1 rotate-180 select-none"
           style={{ writingMode: "vertical-rl" }}
         >
-          <span>{t("beranda.messages.title")}</span>
+          <span>{t("home.messages.title")}</span>
         </div>
 
         <div className="border-t border-border shrink-0 bg-sidebar w-full p-1.5 flex justify-center">
@@ -249,7 +249,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
           <div className="relative z-10 flex items-center justify-between w-full gap-2">
             <CardTitle className="text-xs tracking-widest text-muted-foreground uppercase flex items-center gap-2 min-w-0">
               <NewspaperIcon className="h-3.5 w-3.5 text-info shrink-0" weight="duotone" />
-              <span className="truncate">{t("beranda.messages.title")}</span>
+              <span className="truncate">{t("home.messages.title")}</span>
             </CardTitle>
           </div>
         </div>
@@ -258,13 +258,13 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
         {unreadCount > 0 && (
           <div className="px-3 py-1.5 flex items-center justify-between border-t border-border/20 bg-card/50">
             <span className="shrink-0 text-xxxs font-bold px-1.5 py-0.5 rounded-full bg-info/15 text-info animate-pulse">
-              {t("beranda.messages.unread", { n: unreadCount })}
+              {t("home.messages.unread", { n: unreadCount })}
             </span>
             <button
               onClick={markAllRead}
               className="text-xxxs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded px-1"
             >
-              {t("beranda.messages.markRead")}
+              {t("home.messages.markRead")}
             </button>
           </div>
         )}
@@ -283,7 +283,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span>{t("beranda.messages.filterAll")}</span>
+              <span>{t("home.messages.filterAll")}</span>
               {unreadByTab.all > 0 && <span className="w-1.5 h-1.5 rounded-full bg-info shrink-0" />}
             </button>
             <button
@@ -295,7 +295,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span>{t("beranda.messages.filterInternal")}</span>
+              <span>{t("home.messages.filterInternal")}</span>
               {unreadByTab.internal > 0 && <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />}
             </button>
             <button
@@ -307,7 +307,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span>{t("beranda.messages.filterGovernment")}</span>
+              <span>{t("home.messages.filterGovernment")}</span>
               {unreadByTab.government > 0 && <span className="w-1.5 h-1.5 rounded-full bg-info shrink-0" />}
             </button>
           </div>
@@ -318,14 +318,14 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t("beranda.messages.searchPlaceholder")}
+              placeholder={t("home.messages.searchPlaceholder")}
               className="h-7 text-xs bg-input border-border text-foreground pl-7 pr-7 placeholder:text-muted-foreground"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                aria-label={t("beranda.messages.clear")}
+                aria-label={t("home.messages.clear")}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -337,10 +337,10 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
       <div className="flex-1 overflow-y-auto min-h-0 pt-1 pb-3 px-3 nav-scroll">
         <div className="space-y-1.5">
           {messagesLoading ? (
-            <p className="text-xxs text-muted-foreground text-center py-6">{t("beranda.messages.loading")}</p>
+            <p className="text-xxs text-muted-foreground text-center py-6">{t("home.messages.loading")}</p>
           ) : filteredMessages.length === 0 ? (
             <p className="text-xxs text-muted-foreground text-center py-6">
-              {searchQuery ? t("beranda.messages.noResults") : t("beranda.messages.noNews")}
+              {searchQuery ? t("home.messages.noResults") : t("home.messages.noNews")}
             </p>
           ) : null}
 
@@ -399,7 +399,7 @@ export default function MessageWidget({ coopId, isCollapsed, onToggleCollapse }:
                       {item.pinned && (
                         <span className="flex items-center gap-0.5 text-brand font-medium">
                           <PushPin className="h-3 w-3 fill-brand" weight="fill" />
-                          {t("beranda.messages.pinned")}
+                          {t("home.messages.pinned")}
                         </span>
                       )}
                       <span>{formatRelativeTimestamp(item.timestamp, i18n.language)}</span>
