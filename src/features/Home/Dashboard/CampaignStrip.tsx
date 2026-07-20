@@ -288,7 +288,7 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false, easyCampa
               {/* Dialogue Box with Tail */}
               <div
                 data-sfx="ignore"
-                className="relative h-full flex-1 flex flex-col justify-center rounded-2xl border border-amber-500/20 bg-slate-900/90 p-4 text-xs leading-relaxed text-slate-100 shadow-xl backdrop-blur-md transition-all hover:border-amber-400/40 select-none before:absolute before:-left-2.5 before:bottom-5 before:h-0 before:w-0 before:border-y-6 before:border-y-transparent before:border-r-8 before:border-r-slate-900/90"
+                className="relative h-full flex-1 flex max-w-3xl flex-col justify-center rounded-2xl border border-amber-500/20 bg-slate-900/90 p-4 text-xs leading-relaxed text-slate-100 shadow-xl backdrop-blur-md transition-all hover:border-amber-400/40 select-none break-words before:absolute before:-left-2.5 before:bottom-5 before:h-0 before:w-0 before:border-y-6 before:border-y-transparent before:border-r-8 before:border-r-slate-900/90"
               >
                 <div>
                   {speakerPrefix && <span className="font-semibold text-amber-300 mr-1">{speakerPrefix}</span>}
@@ -310,7 +310,7 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false, easyCampa
                   completeOrAdvance();
                 }}
                 data-sfx="ignore"
-                className="shrink-0 self-end rounded-xl bg-linear-to-r from-emerald-500 to-teal-600 px-4 py-2.5 text-xxs font-bold text-white shadow-lg shadow-emerald-950/50 transition-all hover:scale-105 hover:from-emerald-400 hover:to-teal-500 active:scale-95 animate-pulse cursor-pointer"
+                className="flex w-20 shrink-0 items-center justify-center self-end rounded-xl bg-linear-to-r from-emerald-500 to-teal-600 px-4 py-2.5 text-xxs font-bold text-white shadow-lg shadow-emerald-950/50 transition-all hover:scale-105 hover:from-emerald-400 hover:to-teal-500 active:scale-95 animate-pulse cursor-pointer"
               >
                 {isTypingFinished ? t("campaign.next", "▸ Lanjut") : t("campaign.skip", "▸ Skip")}
               </button>
