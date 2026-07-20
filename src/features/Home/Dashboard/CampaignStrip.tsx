@@ -124,6 +124,11 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false, easyCampa
     return () => clearInterval(timer);
   }, [mode, lineIdx, fullLine.length]);
 
+  // True when the active step is the last visible campaign step — after its
+  // narration is acknowledged there is no further beat to play, so we land on
+  // the scene rather than replaying a (non-existent) next step's dialogue.
+  const isLastVisibleStep = !!activeStep && campaign.steps[campaign.steps.length - 1]?.id === activeStep.id;
+
   const advance = useCallback(() => {
     if (lineIdx < scriptLines.length - 1) {
       sfx.playClick(420, 0.04);
@@ -132,22 +137,22 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false, easyCampa
     } else {
       sfx.playChime();
       // Campaign mode: acknowledging the active step's narration advances the
-      // story engine (guarded so a double-click can't skip two steps). The next
-      // step's narration then opens in dialogue. For free-explore coops the
-      // legacy "seen" flag flips to scene.
+      // story engine (guarded so a double-click can't skip two steps). If a next
+      // visible step exists its narration opens in dialogue; otherwise we land
+      // on the scene. For free-explore coops the legacy "seen" flag flips scene.
       if (isCampaign) {
-        if (!campaign.narrationSeen) {
+        if (!campaign.acknowledged) {
           campaign.markNarrationSeen();
-          setMode("dialogue");
           setLineIdx(0);
           setShownLength(0);
+          setMode(isLastVisibleStep ? "scene" : "dialogue");
         }
       } else {
         localStorage.setItem(seenKeyFor(getActiveCoopId()), "1");
         setMode("scene");
       }
     }
-  }, [lineIdx, scriptLines.length, isCampaign, campaign]);
+  }, [lineIdx, scriptLines.length, isCampaign, campaign, isLastVisibleStep]);
 
   const isTypingFinished = shownLength >= fullLine.length;
   const shown = fullLine.slice(0, shownLength);

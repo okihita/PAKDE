@@ -26,6 +26,13 @@ interface ProgressPayload {
   baselineMembers: number;
   /** Index of the step whose Elder narration the player has acknowledged. */
   narrationSeenStep: number;
+  /**
+   * Index of the step whose narration has been *presented* (shown to the user).
+   * Drives replay prevention: once a step's narration has been viewed, returning
+   * to Home shows the scene instead of replaying it. Distinct from
+   * `narrationSeenStep`, which tracks acknowledgement for the advance guard.
+   */
+  presentedNarrationStep: number;
 }
 
 const DEFAULT_PROGRESS: ProgressPayload = {
@@ -33,6 +40,7 @@ const DEFAULT_PROGRESS: ProgressPayload = {
   stepIdx: 0,
   baselineMembers: -1, // captured lazily on first mount
   narrationSeenStep: -1,
+  presentedNarrationStep: -1,
 };
 
 function loadProgress(coopId: string): ProgressPayload {
@@ -45,6 +53,7 @@ function loadProgress(coopId: string): ProgressPayload {
       stepIdx: typeof parsed.stepIdx === "number" ? parsed.stepIdx : 0,
       baselineMembers: typeof parsed.baselineMembers === "number" ? parsed.baselineMembers : -1,
       narrationSeenStep: typeof parsed.narrationSeenStep === "number" ? parsed.narrationSeenStep : -1,
+      presentedNarrationStep: typeof parsed.presentedNarrationStep === "number" ? parsed.presentedNarrationStep : -1,
     };
   } catch {
     return { ...DEFAULT_PROGRESS };
@@ -66,8 +75,10 @@ export interface CampaignProgress {
   steps: readonly CampaignStep[];
   /** 0..1 fraction of active steps completed. */
   progress: number;
-  /** True when the active step's narration has been acknowledged. */
+  /** True when the active step's narration has been presented (replay guard). */
   narrationSeen: boolean;
+  /** True when the active step's narration has been acknowledged (advance guard). */
+  acknowledged: boolean;
   /** Acknowledge the active step's Elder narration (completes `welcome`). */
   markNarrationSeen: () => void;
   /** Advance past the active step once it is done. */
@@ -197,7 +208,15 @@ export function useCampaignProgress(easy: boolean, xp = 0, currentTier = 1, goal
         nextIdx++;
       }
       const stepIdx = nextIdx >= CAMPAIGN_STEPS.length ? CAMPAIGN_STEPS.length : nextIdx;
-      return { ...prev, narrationSeenStep: idx, completedIds: completed, stepIdx };
+      // `presentedNarrationStep` records that the step we are advancing INTO has
+      // now been presented, so returning to Home won't replay its narration.
+      return {
+        ...prev,
+        narrationSeenStep: idx,
+        presentedNarrationStep: stepIdx,
+        completedIds: completed,
+        stepIdx,
+      };
     });
   }, []);
 
@@ -226,7 +245,11 @@ export function useCampaignProgress(easy: boolean, xp = 0, currentTier = 1, goal
   const fraction = total === 0 ? 0 : Math.min(1, completedCount / total);
 
   const allDone = !activeStep;
-  const narrationSeen = !activeStep || progress.narrationSeenStep >= progress.stepIdx;
+  // `narrationSeen` (presentation) prevents replay on remount: once a step's
+  // narration has been viewed it stays viewed. `acknowledged` (separate) is the
+  // guard used by `advance` so a step can only be advanced once.
+  const narrationSeen = !activeStep || progress.presentedNarrationStep >= progress.stepIdx;
+  const acknowledged = !activeStep || progress.narrationSeenStep >= progress.stepIdx;
 
   return {
     activeStep: allDone ? null : activeStep,
@@ -234,6 +257,7 @@ export function useCampaignProgress(easy: boolean, xp = 0, currentTier = 1, goal
     steps: ACTIVE_CAMPAIGN_STEPS,
     progress: fraction,
     narrationSeen,
+    acknowledged,
     markNarrationSeen,
     advance,
     recheck,
