@@ -68,7 +68,29 @@
       "Your quest is simple - elevate this cooperative two tiers higher.",
       "Register villagers, track finances, and let this village flourish.",
       "Every step you take will be recorded in our ledgers. Let us begin."
-    ]
+    ],
+    "quest": "Quest",
+    "act": "· Act",
+    "open": "➜ Buka",
+    "steps": {
+      "welcome": {
+        "title": "Arrival",
+        "hint": "Listen to the Village Elder's greeting to begin your campaign.",
+        "narration": [
+          "Village Elder: Welcome, Pengurus. This cooperative was just founded, and the village is counting on you.",
+          "Your task is simple — raise this coop two tiers from where it stands today.",
+          "First, listen well. The path ahead will reveal itself step by step. Let us begin."
+        ]
+      },
+      "register_member": {
+        "title": "Register a Villager",
+        "hint": "Open Anggota and register one new member to breathe life into the coop.",
+        "narration": [
+          "Village Elder: A coop is its people. We have names on paper, but the village must truly join us.",
+          "Go to Anggota and register one new member — a real warga who will stand with us."
+        ]
+      }
+    }
   },
   "crash": {
     "title": "Something went wrong",

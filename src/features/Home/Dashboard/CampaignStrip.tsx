@@ -16,6 +16,7 @@ import { getTierBand } from "@/data/xp-core";
 import { getCoopMemberCount } from "@/hooks/useMembers";
 import { onMembersChanged } from "@/lib/memberEvents";
 import { getActiveCoopId } from "@/db/active-coop";
+import { useCampaignProgress } from "./useCampaignProgress";
 import { sfx } from "@/features/System/ProfileSelect/sfx";
 import KopdesBuilding from "./KopdesBuilding";
 
@@ -43,15 +44,22 @@ interface CampaignStripProps {
   xp?: number;
   /** Whether >=3 active board positions exist (leader appears in scene). */
   pengurusReady?: boolean;
+  /** Whether the active coop is the guided easy campaign (pemula demo). */
+  easyCampaign?: boolean;
 }
 
-export default function CampaignStrip({ xp = 0, pengurusReady = false }: CampaignStripProps) {
+export default function CampaignStrip({ xp = 0, pengurusReady = false, easyCampaign = false }: CampaignStripProps) {
   const { t } = useTranslation();
   const currentLevel = getCurrentLevel(xp);
   const currentTier = currentLevel.tier;
   const goalTier = Math.min(10, currentTier + 2);
   const midTier = Math.min(10, currentTier + 1);
   const band = getTierBand(currentTier);
+
+  // Easy-campaign step engine (Phase 2). No-op for non-campaign coops.
+  const campaign = useCampaignProgress(easyCampaign, xp, currentTier, goalTier);
+  const activeStep = campaign.activeStep;
+  const isCampaign = campaign.isEasyCampaign;
 
   // Background atmosphere per tier band
   const backdropClass = useMemo(() => {
@@ -70,18 +78,34 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false }: Campaig
   const progress = Math.max(0, Math.min(1, (xp - startMinXp) / Math.max(1, goalMinXp - startMinXp)));
 
   const coopId = getActiveCoopId();
-  const [mode, setMode] = useState<SceneMode>(() =>
-    typeof localStorage !== "undefined" && localStorage.getItem(seenKeyFor(coopId)) === "1" ? "scene" : "dialogue",
-  );
+  // Mode (dialogue/scene) is derived from campaign progress at mount so returning
+  // to Home never replays an already-seen beat. For free-explore coops the legacy
+  // per-coop "seen" flag governs it; for the campaign the active step's
+  // narration-seen state decides (and `advance` flips it per step).
+  const legacySeen = typeof localStorage !== "undefined" && localStorage.getItem(seenKeyFor(coopId)) === "1";
+  const initialMode: SceneMode = isCampaign
+    ? !!activeStep && !campaign.narrationSeen
+      ? "dialogue"
+      : "scene"
+    : legacySeen
+      ? "scene"
+      : "dialogue";
+  const [mode, setMode] = useState<SceneMode>(initialMode);
   const [lineIdx, setLineIdx] = useState(0);
   const [shownLength, setShownLength] = useState(0);
   const [memberCount, setMemberCount] = useState(0);
 
-  // Load localized script array with fallback
+  // Load localized narration. In the easy campaign, the active step's narration
+  // (per-step Elder beat) replaces the legacy intro `campaign.script`. When no
+  // active step (all done) or not a campaign, fall back to the global script.
   const scriptLines = useMemo(() => {
+    if (isCampaign && activeStep) {
+      const raw = t(`campaign.steps.${activeStep.narrationKey}`, { returnObjects: true });
+      if (Array.isArray(raw) && raw.length > 0) return raw as string[];
+    }
     const raw = t("campaign.script", { returnObjects: true });
     return Array.isArray(raw) && raw.length > 0 ? (raw as string[]) : DEFAULT_SCRIPT;
-  }, [t]);
+  }, [t, isCampaign, activeStep]);
 
   const fullLine = scriptLines[lineIdx] ?? scriptLines[0] ?? "";
 
@@ -107,10 +131,23 @@ export default function CampaignStrip({ xp = 0, pengurusReady = false }: Campaig
       setLineIdx((n) => n + 1);
     } else {
       sfx.playChime();
-      localStorage.setItem(seenKeyFor(getActiveCoopId()), "1");
-      setMode("scene");
+      // Campaign mode: acknowledging the active step's narration advances the
+      // story engine (guarded so a double-click can't skip two steps). The next
+      // step's narration then opens in dialogue. For free-explore coops the
+      // legacy "seen" flag flips to scene.
+      if (isCampaign) {
+        if (!campaign.narrationSeen) {
+          campaign.markNarrationSeen();
+          setMode("dialogue");
+          setLineIdx(0);
+          setShownLength(0);
+        }
+      } else {
+        localStorage.setItem(seenKeyFor(getActiveCoopId()), "1");
+        setMode("scene");
+      }
     }
-  }, [lineIdx, scriptLines.length]);
+  }, [lineIdx, scriptLines.length, isCampaign, campaign]);
 
   const isTypingFinished = shownLength >= fullLine.length;
   const shown = fullLine.slice(0, shownLength);

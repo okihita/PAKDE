@@ -789,6 +789,7 @@ function AppContent() {
                 xp={coopProfile?.xp ?? 0}
                 coopId={coopProfile?.id ?? getActiveCoopId()}
                 easyCampaign={isEasyCampaign(coopProfile)}
+                onNavigate={guardedSetActiveTab}
               />
             )}
             {activeTab === "statistics" && <Statistics coopProfile={coopProfile} />}

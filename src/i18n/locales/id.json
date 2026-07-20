@@ -68,7 +68,29 @@
       "Tugasmu sederhana - bawa koperasi ini naik dua tingkat dari sekarang.",
       "Daftarkan warga, catat keuangan, dan biarkan desa ini tumbuh.",
       "Setiap langkahmu akan kuteruskan ke pembukuan. Mari kita mulai."
-    ]
+    ],
+    "quest": "Misi",
+    "act": "· Act",
+    "open": "➜ Buka",
+    "steps": {
+      "welcome": {
+        "title": "Kedatangan",
+        "hint": "Dengarkan sapaan Penatua Desa untuk memulai kampanye Anda.",
+        "narration": [
+          "Penatua Desa: Selamat datang, Pengurus. Koperasi ini baru saja berdiri, dan desa ini mengandalkanmu.",
+          "Tugasmu sederhana — bawa koperasi ini naik dua tingkat dari posisinya sekarang.",
+          "Pertama, dengarkan baik-baik. Jalan di depan akan terbuka langkah demi langkah. Mari kita mulai."
+        ]
+      },
+      "register_member": {
+        "title": "Daftarkan Warga",
+        "hint": "Buka Anggota dan daftarkan satu anggota baru untuk menghidupkan koperasi.",
+        "narration": [
+          "Penatua Desa: Koperasi itu adalah rakyatnya. Kita punya nama di kertas, tapi desa harus benar-benar bergabung.",
+          "Pergi ke Anggota dan daftarkan satu anggota baru — seorang warga nyata yang akan berdiri bersama kita."
+        ]
+      }
+    }
   },
   "crash": {
     "title": "Terjadi Kesalahan",

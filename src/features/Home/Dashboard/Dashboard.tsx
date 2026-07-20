@@ -7,10 +7,13 @@ import { CheckCircleIcon, CircleIcon, PlusIcon } from "@phosphor-icons/react";
 
 import CalendarWidget from "./DashboardCalendar";
 import CampaignStrip from "./CampaignStrip";
+import CampaignQuestCard from "./CampaignQuestCard";
+import { useCampaignProgress } from "./useCampaignProgress";
 import MessageWidget from "./MessageWidget";
 import { getCurrentLevel, type LevelDef } from "@/data/leveling";
 import { countActivePengurus } from "@/hooks/usePengurus";
 import { onPengurusChanged } from "@/lib/pengurusEvents";
+import type { TabId } from "@/features/System/moduleUnlock";
 import "./Dashboard.css";
 
 interface Todo {
@@ -107,11 +110,13 @@ function useMainQuests(level: LevelDef, autoDone: Set<string>) {
 export default function Dashboard({
   xp = 0,
   coopId,
+  onNavigate,
   easyCampaign = false,
 }: {
   xp?: number;
   coopId: string;
   easyCampaign?: boolean;
+  onNavigate?: (tab: TabId) => void;
 }) {
   const { t } = useTranslation();
 
@@ -146,6 +151,10 @@ export default function Dashboard({
     [pengurusReady],
   );
   const main = useMainQuests(currentLevel, autoDone);
+
+  // Easy-campaign step engine (Phase 2). Renders the guided quest inside the
+  // "Main quest" card when the coop is the pemula demo.
+  const campaign = useCampaignProgress(easyCampaign, xp, currentLevel.tier, Math.min(10, currentLevel.tier + 2));
 
   const [tab, setTab] = useState<"daily" | "weekly">("daily");
   const [newTask, setNewTask] = useState("");
@@ -197,34 +206,40 @@ export default function Dashboard({
           </div>
         </CardHeader>
         <CardContent className="pt-3 space-y-2">
-          {/* Progress summary pill */}
-          <div className="flex items-center justify-between bg-secondary/50 px-2 py-1 rounded text-xxxs">
-            <span className="text-muted-foreground font-medium">{t("home.questProgress")}</span>
-            <span className="font-semibold text-foreground">
-              {mainDoneCount}/{mainItems.length} {t("home.completed")}
-            </span>
-          </div>
-          <div className="space-y-1 max-h-64 overflow-y-auto">
-            {mainItems.length === 0 && (
-              <p className="text-xxs text-muted-foreground text-center py-4">{t("home.noTasks")}</p>
-            )}
-            {mainItems.map((todo) => (
-              <div
-                key={todo.id}
-                className="flex items-center gap-2 py-1.5 px-2 rounded hover:bg-secondary cursor-pointer group"
-                onClick={() => main.toggleItem(todo.id)}
-              >
-                {todo.done ? (
-                  <CheckCircleIcon className="h-3.5 w-3.5 text-brand shrink-0" />
-                ) : (
-                  <CircleIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition-colors" />
-                )}
-                <span className={`text-xs ${todo.done ? "text-muted-foreground line-through" : "text-foreground"}`}>
-                  {todo.text}
+          {easyCampaign ? (
+            <CampaignQuestCard campaign={campaign} onNavigate={onNavigate} t={t} />
+          ) : (
+            <>
+              {/* Progress summary pill */}
+              <div className="flex items-center justify-between bg-secondary/50 px-2 py-1 rounded text-xxxs">
+                <span className="text-muted-foreground font-medium">{t("home.questProgress")}</span>
+                <span className="font-semibold text-foreground">
+                  {mainDoneCount}/{mainItems.length} {t("home.completed")}
                 </span>
               </div>
-            ))}
-          </div>
+              <div className="space-y-1 max-h-64 overflow-y-auto">
+                {mainItems.length === 0 && (
+                  <p className="text-xxs text-muted-foreground text-center py-4">{t("home.noTasks")}</p>
+                )}
+                {mainItems.map((todo) => (
+                  <div
+                    key={todo.id}
+                    className="flex items-center gap-2 py-1.5 px-2 rounded hover:bg-secondary cursor-pointer group"
+                    onClick={() => main.toggleItem(todo.id)}
+                  >
+                    {todo.done ? (
+                      <CheckCircleIcon className="h-3.5 w-3.5 text-brand shrink-0" />
+                    ) : (
+                      <CircleIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition-colors" />
+                    )}
+                    <span className={`text-xs ${todo.done ? "text-muted-foreground line-through" : "text-foreground"}`}>
+                      {todo.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </CardContent>
       </Card>
     ),
@@ -375,7 +390,7 @@ export default function Dashboard({
     <div className="flex h-[calc(100%+3rem)] -m-6 overflow-hidden">
       {/* ── Left workspace: campaign strip + campaign cards ── */}
       <div className="flex-1 min-w-0 overflow-y-auto p-6 brand-scroll space-y-4">
-        <CampaignStrip xp={xp} pengurusReady={pengurusReady} />
+        <CampaignStrip xp={xp} pengurusReady={pengurusReady} easyCampaign={easyCampaign} />
 
         {/* Fixed campaign row: stacks vertically on <2xl screens so tasks & calendar remain spacious. */}
         <div className="grid grid-cols-1 2xl:grid-cols-3 gap-4 auto-rows-min">
